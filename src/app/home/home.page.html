@@ -1,9 +1,16 @@
 <ion-content class="ion-padding">
   <h2>CRM Call Log Demo</h2>
 
-  <ion-button (click)="readCalls()">Read Call Log</ion-button>
+  <ion-button (click)="readCalls()">Read Call Log (once)</ion-button>
+  <ion-button color="primary" (click)="startBackground()" [disabled]="bgRunning">Start Background Sync</ion-button>
+  <ion-button color="medium" (click)="stopBackground()" [disabled]="!bgRunning">Stop Background Sync</ion-button>
 
-  <div *ngIf="loading">Loading…</div>
+  <div style="margin-top:8px">
+    <div><b>Status:</b> {{ bgRunning ? 'Background ON' : 'Background OFF' }}</div>
+    <div><b>Last sync:</b> {{ lastSyncAt ? (lastSyncAt | date:'short') : '—' }}</div>
+  </div>
+
+  <div *ngIf="loading" style="margin-top:8px">Loading…</div>
   <div *ngIf="error" style="color:red">{{ error }}</div>
 
   <ion-list *ngIf="calls.length">
@@ -15,4 +22,12 @@
       </ion-label>
     </ion-item>
   </ion-list>
+
+  <h3 style="margin-top:16px">Error Log</h3>
+  <ion-list *ngIf="errLog.length">
+    <ion-item *ngFor="let e of errLog">
+      <ion-label>{{ e }}</ion-label>
+    </ion-item>
+  </ion-list>
+  <div *ngIf="!errLog.length" style="opacity:.7">No errors yet.</div>
 </ion-content>
