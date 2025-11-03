@@ -1,20 +1,18 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="ion-padding">
+  <h2>CRM Call Log Demo</h2>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <ion-button (click)="readCalls()">Read Call Log</ion-button>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <div *ngIf="loading">Loading…</div>
+  <div *ngIf="error" style="color:red">{{ error }}</div>
+
+  <ion-list *ngIf="calls.length">
+    <ion-item *ngFor="let c of calls">
+      <ion-label>
+        <div><b>{{ c.number || 'Unknown' }}</b></div>
+        <div>Type: {{ c.type }} • Duration: {{ c.duration }}s</div>
+        <div>{{ c.date | date:'short' }}</div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
 </ion-content>
