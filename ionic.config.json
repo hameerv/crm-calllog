@@ -1,0 +1,7 @@
+{
+  "name": "crm-calllog",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
